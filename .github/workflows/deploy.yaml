@@ -20,7 +20,7 @@ env:
   OAUTH_CLIENT_SECRET: ${{ secrets.AUTHENTIK_OAUTH_CLIENT_SECRET }}
 jobs:
   deploy:
-    runs-on: coral
+    runs-on: prism
     steps:
       - name: Checkout
         uses: actions/checkout@v7
