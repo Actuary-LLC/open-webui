@@ -21,7 +21,9 @@ services:
         - "traefik.http.routers.openwebui.tls.certresolver=myresolver"
         - "traefik.http.services.openwebui.loadbalancer.server.port=8080"
     environment:
-      - OPENAI_API_BASE_URL=http://litellm_main:4000
+      # AISIX gateway cutover (was litellm_main:4000) - the aisix caller key
+      # replaces the litellm key in the OPENAI_API_KEY secret.
+      - OPENAI_API_BASE_URL=http://aisix_main:4000/v1
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - WEBUI_URL=https://openwebui.actuary.dev
       - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
