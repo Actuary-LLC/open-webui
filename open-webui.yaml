@@ -39,6 +39,11 @@ services:
       - ENABLE_LOGIN_FORM=false
       - JWT_EXPIRES_IN=72h
       - WEBUI_AUTH_COOKIE_SECURE=true
+      # Per-user attribution for the aisix gateway: forwards
+      # x-open-webui-user-id / -name / -email / -role on every model request;
+      # recorded by the aisix observability exporter (usage-to-alloy) so shared
+      # caller-key usage traces back to the SSO user.
+      - ENABLE_FORWARD_USER_INFO_HEADERS=True
       - DEFAULT_USER_ROLE=user
       # Web Search Configuration
       - ENABLE_WEB_SEARCH=True
