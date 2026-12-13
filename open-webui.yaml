@@ -21,7 +21,9 @@ services:
         - "traefik.http.routers.openwebui.tls.certresolver=myresolver"
         - "traefik.http.services.openwebui.loadbalancer.server.port=8080"
     environment:
-      - OPENAI_API_BASE_URL=http://litellm_main:4000
+      # AISIX gateway cutover (was litellm_main:4000) - the aisix caller key
+      # replaces the litellm key in the OPENAI_API_KEY secret.
+      - OPENAI_API_BASE_URL=http://aisix_main:4000/v1
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - WEBUI_URL=https://openwebui.actuary.dev
       - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
@@ -39,6 +41,11 @@ services:
       - ENABLE_LOGIN_FORM=false
       - JWT_EXPIRES_IN=72h
       - WEBUI_AUTH_COOKIE_SECURE=true
+      # Per-user attribution for the aisix gateway: forwards
+      # x-open-webui-user-id / -name / -email / -role on every model request;
+      # recorded by the aisix observability exporter (usage-to-alloy) so shared
+      # caller-key usage traces back to the SSO user.
+      - ENABLE_FORWARD_USER_INFO_HEADERS=True
       - DEFAULT_USER_ROLE=user
       # Web Search Configuration
       - ENABLE_WEB_SEARCH=True
