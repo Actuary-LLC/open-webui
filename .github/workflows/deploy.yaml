@@ -20,7 +20,10 @@ env:
   OAUTH_CLIENT_SECRET: ${{ secrets.AUTHENTIK_OAUTH_CLIENT_SECRET }}
 jobs:
   deploy:
-    runs-on: prism
+    # coral is the swarm manager - docker stack deploy must run here (the old
+    # prism runner made every deploy fail: stack deploy needs a manager). The
+    # CONTAINER is pinned to prism via placement in open-webui.yaml.
+    runs-on: coral
     steps:
       - name: Checkout
         uses: actions/checkout@v7
