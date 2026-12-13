@@ -11,7 +11,7 @@ on:
 env:
   STACK_NAME: openwebui
   SERVICE_NAME: openwebui_main
-  OPENAI_API_KEY: ${{ secrets.LITELLM_MASTER_KEY }}
+  OPENAI_API_KEY: ${{ secrets.AISIX_API_KEY }}
   WEBUI_SECRET_KEY: ${{ secrets.WEBUI_SECRET_KEY }}
   BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
   # OIDC SSO (Authentik) — required for the sign-in page to render an SSO button.
