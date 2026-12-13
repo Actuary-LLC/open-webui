@@ -13,6 +13,12 @@ services:
       - reverse-proxy
       - litellm
     deploy:
+      # Pin the TASK to prism: the deploy workflow executes on coral (which is
+      # where docker stack deploy must run - it needs a swarm manager), while
+      # the heavy Open WebUI container itself runs on prism.
+      placement:
+        constraints:
+          - node.hostname == prism
       labels:
         - "traefik.enable=true"
         - "traefik.http.routers.openwebui.rule=Host(`openwebui.actuary.dev`)"
